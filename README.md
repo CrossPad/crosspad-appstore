@@ -109,3 +109,8 @@ REGISTER_APP(MyApp, nullptr, "my-icon.png",
 ## License
 
 MIT
+
+## Changelog
+
+- **0.1.1**: maintenance
+- **0.1.0**: first version: registry browser, install, remove and update
