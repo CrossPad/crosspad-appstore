@@ -10,6 +10,7 @@
 #if USE_LVGL
 
 #include "AppStoreApp.hpp"
+#include "crosspad-gui/design/cp_scale.h"
 #include "pc_stubs/PcApp.hpp"
 #include "pc_stubs/pc_platform.h"
 
@@ -404,7 +405,7 @@ static void show_detail(size_t idx) {
     lv_obj_set_style_text_font(txtObj, &lv_font_montserrat_12, 0);
     lv_msgbox_add_close_button(mbox);
 
-    lv_obj_set_width(mbox, 290);
+    lv_obj_set_width(mbox, CP_S(290));
     lv_obj_set_style_max_height(mbox, LV_PCT(95), 0);   // a long description scrolls inside
     lv_obj_center(mbox);
     lv_obj_set_style_bg_color(mbox, lv_color_hex(0x16213E), 0);
@@ -468,23 +469,23 @@ static void rebuild_list() {
             lv_obj_set_width(hdr, LV_PCT(100));
             lv_obj_set_style_text_color(hdr, lv_color_hex(0x4488CC), 0);
             lv_obj_set_style_text_font(hdr, &lv_font_montserrat_10, 0);
-            lv_obj_set_style_pad_top(hdr, 6, 0);
-            lv_obj_set_style_pad_bottom(hdr, 2, 0);
+            lv_obj_set_style_pad_top(hdr, CP_S(6), 0);
+            lv_obj_set_style_pad_bottom(hdr, CP_S(2), 0);
         }
 
         // App tile
         lv_obj_t* tile = lv_obj_create(s_listContainer);
-        lv_obj_set_size(tile, LV_PCT(100), 32);
+        lv_obj_set_size(tile, LV_PCT(100), CP_S(32));
         lv_obj_set_flex_flow(tile, LV_FLEX_FLOW_ROW);
         lv_obj_set_flex_align(tile, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_CENTER,
                               LV_FLEX_ALIGN_CENTER);
-        lv_obj_set_style_pad_all(tile, 4, 0);
-        lv_obj_set_style_pad_column(tile, 6, 0);
-        lv_obj_set_style_border_width(tile, 1, 0);
+        lv_obj_set_style_pad_all(tile, CP_S(4), 0);
+        lv_obj_set_style_pad_column(tile, CP_S(6), 0);
+        lv_obj_set_style_border_width(tile, CP_S(1), 0);
         lv_obj_set_style_border_color(tile, lv_color_hex(0x222244), 0);
         lv_obj_set_style_border_color(tile, lv_color_hex(0x4488CC), LV_STATE_FOCUSED);
-        lv_obj_set_style_border_width(tile, 2, LV_STATE_FOCUSED);
-        lv_obj_set_style_radius(tile, 4, 0);
+        lv_obj_set_style_border_width(tile, CP_S(2), LV_STATE_FOCUSED);
+        lv_obj_set_style_radius(tile, CP_S(4), 0);
         lv_obj_remove_flag(tile, LV_OBJ_FLAG_SCROLLABLE);
         lv_obj_add_flag(tile, LV_OBJ_FLAG_CLICKABLE);
 
@@ -500,7 +501,8 @@ static void rebuild_list() {
         if (!iconPath.empty()) {
             lv_obj_t* img = lv_image_create(tile);
             lv_image_set_src(img, iconPath.c_str());
-            lv_obj_set_size(img, 20, 20);
+            cp_image_scale(img);
+            lv_obj_set_size(img, CP_S(20), CP_S(20));
             lv_image_set_inner_align(img, LV_IMAGE_ALIGN_CENTER);
         } else {
             // Symbol fallback based on category
@@ -509,7 +511,7 @@ static void rebuild_list() {
             else if (app.category == "audio") lv_label_set_text(sym, LV_SYMBOL_VOLUME_MAX);
             else lv_label_set_text(sym, LV_SYMBOL_SETTINGS);
             lv_obj_set_style_text_color(sym, lv_color_hex(0x4488CC), 0);
-            lv_obj_set_width(sym, 20);
+            lv_obj_set_width(sym, CP_S(20));
         }
 
         // Installed indicator
@@ -525,7 +527,7 @@ static void rebuild_list() {
             lv_obj_set_style_text_color(dot, lv_color_hex(0x553333), 0);
         }
         lv_obj_set_style_text_font(dot, &lv_font_montserrat_12, 0);
-        lv_obj_set_width(dot, 16);
+        lv_obj_set_width(dot, CP_S(16));
 
         // App name
         lv_obj_t* nameLabel = lv_label_create(tile);
@@ -603,8 +605,8 @@ static void poll_timer_cb(lv_timer_t*) {
 
 lv_obj_t* AppStore_create(lv_obj_t* parent, App*) {
     lv_obj_t* root = lv_obj_create(parent);
-    lv_obj_set_size(root, lv_obj_get_content_width(parent),
-                    lv_obj_get_content_height(parent));
+    lv_obj_set_size(root, CP_S(cp_unscale(lv_obj_get_content_width(parent))),
+                    CP_S(cp_unscale(lv_obj_get_content_height(parent))));
     lv_obj_set_style_bg_color(root, lv_color_black(), 0);
     lv_obj_set_style_border_width(root, 0, 0);
     lv_obj_set_style_pad_all(root, 0, 0);
@@ -615,10 +617,10 @@ lv_obj_t* AppStore_create(lv_obj_t* parent, App*) {
 
     // ── Title bar ──
     lv_obj_t* titleBar = lv_obj_create(root);
-    lv_obj_set_size(titleBar, LV_PCT(100), 26);
+    lv_obj_set_size(titleBar, LV_PCT(100), CP_S(26));
     lv_obj_set_style_bg_color(titleBar, lv_color_hex(0x0F3460), 0);
     lv_obj_set_style_border_width(titleBar, 0, 0);
-    lv_obj_set_style_pad_all(titleBar, 3, 0);
+    lv_obj_set_style_pad_all(titleBar, CP_S(3), 0);
     lv_obj_set_style_radius(titleBar, 0, 0);
     lv_obj_remove_flag(titleBar, LV_OBJ_FLAG_SCROLLABLE);
 
@@ -626,13 +628,13 @@ lv_obj_t* AppStore_create(lv_obj_t* parent, App*) {
     lv_label_set_text(title, LV_SYMBOL_LIST "  App Store");
     lv_obj_set_style_text_font(title, &lv_font_montserrat_14, 0);
     lv_obj_set_style_text_color(title, lv_color_hex(0xFFFFFF), 0);
-    lv_obj_align(title, LV_ALIGN_LEFT_MID, 4, 0);
+    lv_obj_align(title, LV_ALIGN_LEFT_MID, CP_S(4), 0);
 
     s_refreshBtn = lv_button_create(titleBar);
-    lv_obj_set_size(s_refreshBtn, 70, 20);
-    lv_obj_align(s_refreshBtn, LV_ALIGN_RIGHT_MID, -2, 0);
+    lv_obj_set_size(s_refreshBtn, CP_S(70), CP_S(20));
+    lv_obj_align(s_refreshBtn, LV_ALIGN_RIGHT_MID, CP_S(-2), 0);
     lv_obj_set_style_bg_color(s_refreshBtn, lv_color_hex(0x1A5276), 0);
-    lv_obj_set_style_radius(s_refreshBtn, 4, 0);
+    lv_obj_set_style_radius(s_refreshBtn, CP_S(4), 0);
     lv_obj_t* refreshLabel = lv_label_create(s_refreshBtn);
     lv_label_set_text(refreshLabel, LV_SYMBOL_REFRESH " Refresh");
     lv_obj_set_style_text_font(refreshLabel, &lv_font_montserrat_10, 0);
@@ -647,8 +649,8 @@ lv_obj_t* AppStore_create(lv_obj_t* parent, App*) {
     lv_obj_set_flex_grow(s_listContainer, 1);
     lv_obj_set_style_bg_color(s_listContainer, lv_color_black(), 0);
     lv_obj_set_style_border_width(s_listContainer, 0, 0);
-    lv_obj_set_style_pad_all(s_listContainer, 4, 0);
-    lv_obj_set_style_pad_row(s_listContainer, 2, 0);
+    lv_obj_set_style_pad_all(s_listContainer, CP_S(4), 0);
+    lv_obj_set_style_pad_row(s_listContainer, CP_S(2), 0);
     lv_obj_set_style_radius(s_listContainer, 0, 0);
     lv_obj_set_flex_flow(s_listContainer, LV_FLEX_FLOW_COLUMN);
     lv_obj_add_flag(s_listContainer, LV_OBJ_FLAG_SCROLLABLE);
@@ -656,10 +658,10 @@ lv_obj_t* AppStore_create(lv_obj_t* parent, App*) {
 
     // ── Build bar (hidden until pending changes) ──
     s_buildBar = lv_obj_create(root);
-    lv_obj_set_size(s_buildBar, LV_PCT(100), 28);
+    lv_obj_set_size(s_buildBar, LV_PCT(100), CP_S(28));
     lv_obj_set_style_bg_color(s_buildBar, lv_color_hex(0x2D1F0E), 0);
     lv_obj_set_style_border_width(s_buildBar, 0, 0);
-    lv_obj_set_style_pad_all(s_buildBar, 3, 0);
+    lv_obj_set_style_pad_all(s_buildBar, CP_S(3), 0);
     lv_obj_set_style_radius(s_buildBar, 0, 0);
     lv_obj_remove_flag(s_buildBar, LV_OBJ_FLAG_SCROLLABLE);
     lv_obj_add_flag(s_buildBar, LV_OBJ_FLAG_HIDDEN);
@@ -668,13 +670,13 @@ lv_obj_t* AppStore_create(lv_obj_t* parent, App*) {
     lv_label_set_text(pendingLabel, LV_SYMBOL_WARNING " Rebuild needed");
     lv_obj_set_style_text_font(pendingLabel, &lv_font_montserrat_10, 0);
     lv_obj_set_style_text_color(pendingLabel, lv_color_hex(0xFFAA33), 0);
-    lv_obj_align(pendingLabel, LV_ALIGN_LEFT_MID, 4, 0);
+    lv_obj_align(pendingLabel, LV_ALIGN_LEFT_MID, CP_S(4), 0);
 
     s_buildBtn = lv_button_create(s_buildBar);
-    lv_obj_set_size(s_buildBtn, 60, 22);
-    lv_obj_align(s_buildBtn, LV_ALIGN_RIGHT_MID, -2, 0);
+    lv_obj_set_size(s_buildBtn, CP_S(60), CP_S(22));
+    lv_obj_align(s_buildBtn, LV_ALIGN_RIGHT_MID, CP_S(-2), 0);
     lv_obj_set_style_bg_color(s_buildBtn, lv_color_hex(0xCC6600), 0);
-    lv_obj_set_style_radius(s_buildBtn, 4, 0);
+    lv_obj_set_style_radius(s_buildBtn, CP_S(4), 0);
     lv_obj_t* buildLabel = lv_label_create(s_buildBtn);
     lv_label_set_text(buildLabel, "Build");
     lv_obj_set_style_text_font(buildLabel, &lv_font_montserrat_10, 0);
@@ -684,10 +686,10 @@ lv_obj_t* AppStore_create(lv_obj_t* parent, App*) {
     }, LV_EVENT_CLICKED, nullptr);
 
     s_restartBtn = lv_button_create(s_buildBar);
-    lv_obj_set_size(s_restartBtn, 65, 22);
-    lv_obj_align(s_restartBtn, LV_ALIGN_RIGHT_MID, -2, 0);
+    lv_obj_set_size(s_restartBtn, CP_S(65), CP_S(22));
+    lv_obj_align(s_restartBtn, LV_ALIGN_RIGHT_MID, CP_S(-2), 0);
     lv_obj_set_style_bg_color(s_restartBtn, lv_color_hex(0x227722), 0);
-    lv_obj_set_style_radius(s_restartBtn, 4, 0);
+    lv_obj_set_style_radius(s_restartBtn, CP_S(4), 0);
     lv_obj_t* restartLabel = lv_label_create(s_restartBtn);
     lv_label_set_text(restartLabel, "Restart");
     lv_obj_set_style_text_font(restartLabel, &lv_font_montserrat_10, 0);
@@ -706,10 +708,10 @@ lv_obj_t* AppStore_create(lv_obj_t* parent, App*) {
 
     // ── Status bar ──
     lv_obj_t* statusBar = lv_obj_create(root);
-    lv_obj_set_size(statusBar, LV_PCT(100), 18);
+    lv_obj_set_size(statusBar, LV_PCT(100), CP_S(18));
     lv_obj_set_style_bg_color(statusBar, lv_color_hex(0x0A0A14), 0);
     lv_obj_set_style_border_width(statusBar, 0, 0);
-    lv_obj_set_style_pad_all(statusBar, 2, 0);
+    lv_obj_set_style_pad_all(statusBar, CP_S(2), 0);
     lv_obj_set_style_radius(statusBar, 0, 0);
     lv_obj_remove_flag(statusBar, LV_OBJ_FLAG_SCROLLABLE);
 
@@ -717,7 +719,7 @@ lv_obj_t* AppStore_create(lv_obj_t* parent, App*) {
     lv_label_set_text(s_statusLabel, "Loading...");
     lv_obj_set_style_text_font(s_statusLabel, &lv_font_montserrat_10, 0);
     lv_obj_set_style_text_color(s_statusLabel, lv_color_hex(0x888888), 0);
-    lv_obj_align(s_statusLabel, LV_ALIGN_LEFT_MID, 4, 0);
+    lv_obj_align(s_statusLabel, LV_ALIGN_LEFT_MID, CP_S(4), 0);
 
     // ── Start ──
     s_pollTimer = lv_timer_create(poll_timer_cb, 200, nullptr);
