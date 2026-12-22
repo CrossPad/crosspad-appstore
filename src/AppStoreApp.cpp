@@ -10,6 +10,7 @@
 #if USE_LVGL
 
 #include "AppStoreApp.hpp"
+#include "crosspad-gui/components/nav_group.h"
 #include "crosspad-gui/design/cp_scale.h"
 #include "pc_stubs/PcApp.hpp"
 #include "pc_stubs/pc_platform.h"
@@ -483,8 +484,7 @@ static void rebuild_list() {
         lv_obj_set_style_pad_column(tile, CP_S(6), 0);
         lv_obj_set_style_border_width(tile, CP_S(1), 0);
         lv_obj_set_style_border_color(tile, lv_color_hex(0x222244), 0);
-        lv_obj_set_style_border_color(tile, lv_color_hex(0x4488CC), LV_STATE_FOCUSED);
-        lv_obj_set_style_border_width(tile, CP_S(2), LV_STATE_FOCUSED);
+        crosspad_gui::nav_focus_ring(tile);
         lv_obj_set_style_radius(tile, CP_S(4), 0);
         lv_obj_remove_flag(tile, LV_OBJ_FLAG_SCROLLABLE);
         lv_obj_add_flag(tile, LV_OBJ_FLAG_CLICKABLE);
